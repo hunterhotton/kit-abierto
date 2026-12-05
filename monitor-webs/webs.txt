@@ -1,0 +1,5 @@
+# Una URL por línea. Al lado, el código que esperás (si no ponés nada, 200).
+https://example.com/
+https://example.org/
+# Una web con contraseña responde 401: si es lo normal, ponelo así.
+# https://privada.example.com/ 401

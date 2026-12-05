@@ -1,0 +1,7 @@
+.wrangler/
+node_modules/
+.env
+.dev.vars
+caidas.txt
+resumen.md
+aviso.md

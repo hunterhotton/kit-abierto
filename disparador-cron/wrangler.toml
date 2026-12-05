@@ -1,0 +1,13 @@
+name = "disparador-cron"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false   # sin URL pública: el Worker solo corre por sus crons
+
+[vars]
+REPO = "tu-usuario/tu-repo"
+WORKFLOWS = "publicar.yml"
+RAMA = "main"
+
+[triggers]
+# Hora UTC. Ejemplo: cada 30 minutos, a los :07 y :37.
+crons = ["7,37 * * * *"]
