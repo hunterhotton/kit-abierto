@@ -1,0 +1,34 @@
+# Copiar a .github/workflows/publicar-redes.yml (con la carpeta publicar-redes/ en la raíz del repo).
+name: Publicar en redes
+on:
+  schedule:
+    - cron: '7,37 * * * *'   # cada 30 minutos (hora UTC); para horario exacto, usá disparador-cron
+  workflow_dispatch:
+permissions:
+  contents: write            # para guardar registro.json
+concurrency: publicar-redes
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install requests requests_oauthlib
+      - name: Publicar los turnos vencidos
+        env:
+          PUBLICAR_MODO: ${{ vars.PUBLICAR_MODO }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+        run: python publicar-redes/publicar.py
+      - name: Guardar el registro
+        if: always() && vars.PUBLICAR_MODO == 'auto'
+        run: |
+          git config user.name "publicar-redes"
+          git config user.email "publicar-redes@users.noreply.github.com"
+          git add publicar-redes/registro.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Registro de publicaciones" && git push)

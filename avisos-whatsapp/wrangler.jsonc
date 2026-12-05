@@ -1,0 +1,17 @@
+{
+  "name": "avisos-whatsapp",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,          // Meta necesita una URL pública para el webhook (/webhook)
+  "preview_urls": false,
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    "SHEET_ID": "ID_DE_TU_PLANILLA",
+    "WA_PHONE_ID": "ID_DEL_NUMERO_DE_WHATSAPP",
+    "PAUSADO": "si",              // arranca pausado: pasalo a "no" cuando todo esté probado
+    "UTC_OFFSET": "-3",
+    "RESPUESTA_FIJA": "Hola, este número solo envía avisos automáticos y no lee respuestas. Para consultas, escribinos a otro canal."
+  }
+  // Secretos (Cloudflare → Worker → Settings → Variables and Secrets, o `npx wrangler secret put NOMBRE`):
+  // WA_TOKEN, WA_APP_SECRET, WA_VERIFY_TOKEN, GOOGLE_SA_JSON
+}

@@ -1,0 +1,2 @@
+# Una palabra o nombre por línea. Si un post la contiene, no sale.
+# ejemplo: nombre-de-un-cliente
